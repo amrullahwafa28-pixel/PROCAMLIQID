@@ -1,0 +1,403 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>iPhone 18 Pro Max — iOS 27 Liquid Glass Camera</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --glass-bg: rgba(24, 24, 28, 0.42);
+      --glass-bg-elevated: rgba(38, 38, 44, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-highlight: rgba(255, 255, 255, 0.45);
+      --accent-gold: #ffd60a;
+      --accent-orange: #ff9f0a;
+      --accent-red: #ff3b30;
+      --accent-cyan: #64d2ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    /* iOS 27 Liquid Glass Core Material */
+    .liquid-glass {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(28, 28, 32, 0.48) 45%,
+        rgba(16, 16, 20, 0.62) 100%
+      );
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.35),
+        0 10px 30px rgba(0, 0, 0, 0.45);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-pill {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(30, 30, 35, 0.52) 100%
+      );
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.45),
+        0 6px 20px rgba(0, 0, 0, 0.38);
+    }
+
+    .liquid-btn:active {
+      transform: scale(0.92);
+      filter: brightness(1.18);
+    }
+
+    /* Dynamic Island Morphing */
+    .dynamic-island {
+      background: rgba(8, 8, 10, 0.88);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.22),
+        0 8px 28px rgba(0, 0, 0, 0.65);
+      transition: all 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Hide Scrollbars */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Focus Reticle Animation */
+    @keyframes focusPulse {
+      0% { transform: translate(-50%, -50%) scale(1.45); opacity: 0.2; }
+      50% { transform: translate(-50%, -50%) scale(0.95); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 0.92; }
+    }
+    .focus-ring-anim {
+      animation: focusPulse 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Live Photo Concentric Pulse */
+    @keyframes liveSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    .live-active-icon {
+      animation: liveSpin 2.4s linear infinite;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].glass-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.18);
+      height: 5px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].glass-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid rgba(255, 214, 10, 0.9);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+
+    /* Shutter Button Ring */
+    .shutter-outer {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.55), rgba(255,255,255,0.15));
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255,255,255,0.6);
+      transition: transform 0.18s ease;
+    }
+    .shutter-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .shutter-video .shutter-inner {
+      background: #ff3b30;
+    }
+    .shutter-recording .shutter-inner {
+      border-radius: 10px;
+      transform: scale(0.52);
+      background: #ff3b30;
+    }
+  </style>
+</head>
+<body class="relative w-full h-full bg-black overflow-hidden flex items-center justify-center">
+
+  <!-- Hidden Source Video & Offscreen Processing Canvas -->
+  <video id="rawVideo" playsinline muted autoplay class="hidden"></video>
+
+  <!-- Screen Retina Flash Overlay -->
+  <div id="retinaFlashOverlay" class="fixed inset-0 bg-white opacity-0 pointer-events-none z-50 transition-opacity duration-150"></div>
+
+  <!-- Main Camera Frame Container (Full Screen Responsive) -->
+  <div id="cameraApp" class="relative w-full h-full max-w-[540px] mx-auto bg-black overflow-hidden flex flex-col justify-between shadow-2xl">
+
+    <!-- Real-Time Processed Viewfinder Canvas -->
+    <div id="viewfinderWrapper" class="absolute inset-0 w-full h-full overflow-hidden bg-neutral-950 touch-none">
+      <canvas id="viewfinderCanvas" class="w-full h-full object-cover block"></canvas>
+
+      <!-- AI Smart Framing & Rule of Thirds Grid -->
+      <div id="gridOverlay" class="absolute inset-0 pointer-events-none opacity-45 transition-opacity duration-300">
+        <div class="w-full h-full grid grid-cols-3 grid-rows-3">
+          <div class="border-r border-b border-white/25"></div>
+          <div class="border-r border-b border-white/25"></div>
+          <div class="border-b border-white/25"></div>
+          <div class="border-r border-b border-white/25"></div>
+          <div class="border-r border-b border-white/25"></div>
+          <div class="border-b border-white/25"></div>
+          <div class="border-r border-white/25"></div>
+          <div class="border-r border-white/25"></div>
+          <div></div>
+        </div>
+        <!-- Horizon Level Indicator -->
+        <div id="horizonLine" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-[1.5px] bg-yellow-400/75 shadow-[0_0_8px_rgba(250,204,21,0.8)] transition-transform duration-75"></div>
+      </div>
+
+      <!-- AI Subject Bounding Box / Scene Pill -->
+      <div id="aiSubjectBox" class="hidden absolute border border-yellow-400/80 rounded-2xl pointer-events-none transition-all duration-150 shadow-[0_0_15px_rgba(255,214,10,0.3)]">
+        <span id="aiSubjectTag" class="absolute -top-5 left-1 text-[10px] font-semibold tracking-wider uppercase px-1.5 py-0.5 rounded-md bg-yellow-400 text-black">
+          AI FOCUS
+        </span>
+      </div>
+
+      <!-- Touch-to-Focus & Exposure Sun Reticle -->
+      <div id="focusReticle" class="hidden absolute pointer-events-none z-20" style="left: 50%; top: 50%;">
+        <div class="relative w-20 h-20 border-2 border-yellow-400 rounded-2xl shadow-[0_0_16px_rgba(255,214,10,0.45)] flex items-center justify-center">
+          <div class="w-1.5 h-1.5 rounded-full bg-yellow-400"></div>
+          <!-- Corner ticks -->
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1.5px] h-2 bg-yellow-400"></div>
+          <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1.5px] h-2 bg-yellow-400"></div>
+          <div class="absolute left-0 top-1/2 -translate-y-1/2 h-[1.5px] w-2 bg-yellow-400"></div>
+          <div class="absolute right-0 top-1/2 -translate-y-1/2 h-[1.5px] w-2 bg-yellow-400"></div>
+        </div>
+        <div id="focusLabel" class="mt-1 text-center text-[10px] font-semibold text-yellow-300 drop-shadow">
+          AF/AE LOCK • f/1.8
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP HUD: Dynamic Island & Quick Controls -->
+    <header class="relative z-30 pt-3 px-3 flex flex-col items-center gap-2.5 pointer-events-none">
+
+      <!-- iOS 27 Dynamic Island -->
+      <div id="dynamicIsland" class="dynamic-island pointer-events-auto min-w-[190px] max-w-[94%] px-3.5 py-1.5 rounded-full flex items-center justify-between gap-3 cursor-pointer" onclick="toggleDrawer('settingsDrawer')">
+        <div class="flex items-center gap-2">
+          <span id="islandDot" class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+          <span id="islandStatusText" class="text-[11px] font-semibold tracking-wide text-white/95 truncate">
+            AI • Natural Light
+          </span>
+        </div>
+        <div class="flex items-center gap-1.5 text-[10px] font-bold">
+          <span id="islandResBadge" class="px-1.5 py-0.5 rounded-full bg-white/15 text-white/90">4K 60</span>
+          <span id="islandStabBadge" class="px-1.5 py-0.5 rounded-full bg-amber-400/25 text-amber-300 border border-amber-400/40">OIS</span>
+        </div>
+      </div>
+
+      <!-- Recording Timer Banner (Visible when recording) -->
+      <div id="recordingTimerPill" class="hidden pointer-events-auto px-3.5 py-1 rounded-full bg-red-600/90 backdrop-blur-md border border-red-300/40 flex items-center gap-2 shadow-lg">
+        <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+        <span id="recordingTimeText" class="text-xs font-bold tracking-widest tabular-nums">00:00.0</span>
+      </div>
+
+      <!-- Top Floating Glass Bar: Flash, Live Photo, Stabilizer, AI, Settings -->
+      <div class="w-full flex items-center justify-between gap-1.5 pointer-events-auto">
+        <!-- Flash Button -->
+        <button id="btnFlash" onclick="cycleFlash()" class="liquid-pill liquid-btn h-9 px-3 rounded-full flex items-center gap-1.5 text-xs font-medium text-white">
+          <svg id="iconFlash" class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+          <span id="labelFlash">Auto</span>
+        </button>
+
+        <!-- Live Photo Button -->
+        <button id="btnLive" onclick="toggleLivePhoto()" class="liquid-pill liquid-btn h-9 px-3 rounded-full flex items-center gap-1.5 text-xs font-medium text-yellow-400">
+          <svg id="iconLive" class="w-4 h-4 live-active-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" fill="currentColor"/>
+            <circle cx="12" cy="12" r="7" stroke-dasharray="2 2"/>
+            <circle cx="12" cy="12" r="10" stroke-dasharray="1.5 3"/>
+          </svg>
+          <span id="labelLive">LIVE</span>
+        </button>
+
+        <!-- Stabilizer Selector Button (OFF / OIS / EIS / EIS+) -->
+        <button id="btnStab" onclick="cycleStabilizer()" class="liquid-pill liquid-btn h-9 px-3 rounded-full flex items-center gap-1.5 text-xs font-semibold text-cyan-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <span id="labelStab">OIS</span>
+        </button>
+
+        <!-- AI Engine Toggle -->
+        <button id="btnAI" onclick="toggleAI()" class="liquid-pill liquid-btn h-9 px-3 rounded-full flex items-center gap-1 text-xs font-semibold text-amber-300">
+          <span>✨ AI</span>
+        </button>
+
+        <!-- Resolution & Pro Drawer Toggle -->
+        <button id="btnDrawer" onclick="toggleDrawer('settingsDrawer')" class="liquid-pill liquid-btn w-9 h-9 rounded-full flex items-center justify-center text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- EXPANDABLE LIQUID GLASS SETTINGS DRAWER (Resolution, FPS, Pro Controls, Cinematic Aperture, Portrait Lighting) -->
+    <div id="settingsDrawer" class="hidden relative z-30 mx-3 my-auto liquid-glass rounded-3xl p-4 text-xs space-y-3.5 transition-all duration-300">
+      <div class="flex items-center justify-between border-b border-white/15 pb-2">
+        <span class="font-semibold text-sm tracking-tight text-white flex items-center gap-1.5">
+          <span>⚙️</span> Pengaturan Pro & Resolusi
+        </span>
+        <button onclick="toggleDrawer('settingsDrawer')" class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-medium hover:bg-white/25">
+          Tutup
+        </button>
+      </div>
+
+      <!-- Resolution Picker -->
+      <div>
+        <div class="flex justify-between text-white/75 mb-1.5">
+          <span>Resolusi Output</span>
+          <span id="resDetailLabel" class="text-yellow-300 font-semibold">3840 × 2160 (4K UHD)</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button onclick="setResolution('720p')" data-res="720p" class="res-opt py-1.5 rounded-xl bg-white/10 font-semibold transition">HD 720p</button>
+          <button onclick="setResolution('1080p')" data-res="1080p" class="res-opt py-1.5 rounded-xl bg-white/10 font-semibold transition">FHD 1080p</button>
+          <button onclick="setResolution('2k')" data-res="2k" class="res-opt py-1.5 rounded-xl bg-white/10 font-semibold transition">2K QHD</button>
+          <button onclick="setResolution('4k')" data-res="4k" class="res-opt py-1.5 rounded-xl bg-yellow-400 text-black font-bold transition">4K UHD</button>
+        </div>
+      </div>
+
+      <!-- FPS Picker -->
+      <div>
+        <div class="flex justify-between text-white/75 mb-1.5">
+          <span>Frame Rate (FPS)</span>
+          <span id="fpsDetailLabel" class="text-cyan-300 font-semibold">60 FPS Smooth</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button onclick="setFPS(24)" data-fps="24" class="fps-opt py-1.5 rounded-xl bg-white/10 font-semibold transition">24 fps (Film)</button>
+          <button onclick="setFPS(30)" data-fps="30" class="fps-opt py-1.5 rounded-xl bg-white/10 font-semibold transition">30 fps</button>
+          <button onclick="setFPS(60)" data-fps="60" class="fps-opt py-1.5 rounded-xl bg-cyan-400 text-black font-bold transition">60 fps</button>
+        </div>
+      </div>
+
+      <!-- Stabilizer Deep Selector -->
+      <div>
+        <div class="flex justify-between text-white/75 mb-1.5">
+          <span>Sistem Stabilisasi Kamera</span>
+          <span id="stabDetailLabel" class="text-emerald-300 font-semibold">OIS (Optical Sensor-Shift)</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button onclick="setStabilizer('OFF')" data-stab="OFF" class="stab-opt py-1.5 rounded-xl bg-white/10 font-semibold">OFF</button>
+          <button onclick="setStabilizer('OIS')" data-stab="OIS" class="stab-opt py-1.5 rounded-xl bg-emerald-400 text-black font-bold">OIS</button>
+          <button onclick="setStabilizer('EIS')" data-stab="EIS" class="stab-opt py-1.5 rounded-xl bg-white/10 font-semibold">EIS</button>
+          <button onclick="setStabilizer('EIS+')" data-stab="EIS+" class="stab-opt py-1.5 rounded-xl bg-white/10 font-semibold">EIS+</button>
+        </div>
+      </div>
+
+      <!-- Pro Exposure / ISO / Aperture Sliders -->
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <div>
+          <div class="flex justify-between text-[11px] text-white/80 mb-1">
+            <span>EV Exposure</span>
+            <span id="evValueLabel" class="text-yellow-300 font-mono">0.0 EV</span>
+          </div>
+          <input id="evSlider" type="range" min="-2" max="2" step="0.1" value="0" class="w-full glass-slider" oninput="updateProControls()">
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] text-white/80 mb-1">
+            <span>Aperture (Bokeh)</span>
+            <span id="apertureValueLabel" class="text-yellow-300 font-mono">f/1.8</span>
+          </div>
+          <input id="apertureSlider" type="range" min="1.4" max="16" step="0.2" value="1.8" class="w-full glass-slider" oninput="updateProControls()">
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] text-white/80 mb-1">
+            <span>ISO Sensitivity</span>
+            <span id="isoValueLabel" class="text-cyan-300 font-mono">AUTO (400)</span>
+          </div>
+          <input id="isoSlider" type="range" min="50" max="6400" step="50" value="400" class="w-full glass-slider" oninput="updateProControls()">
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] text-white/80 mb-1">
+            <span>White Balance</span>
+            <span id="wbValueLabel" class="text-amber-300 font-mono">5400K</span>
+          </div>
+          <input id="wbSlider" type="range" min="2800" max="8000" step="100" value="5400" class="w-full glass-slider" oninput="updateProControls()">
+        </div>
+      </div>
+
+      <!-- Grid & Camera Source Toggle -->
+      <div class="flex items-center justify-between pt-1 border-t border-white/15">
+        <button onclick="toggleGrid()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 font-medium">
+          Grid: <span id="gridStatusText" class="text-yellow-300">ON</span>
+        </button>
+        <button onclick="toggleSimulationMode()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 font-medium">
+          Sumber: <span id="sourceModeText" class="text-emerald-300">Kamera Live</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- BOTTOM HUD: Mode-specific Sub-bar, Lens Selector, Mode Dial, Shutter Deck -->
+    <footer class="relative z-30 pb-5 pt-2 px-3 flex flex-col items-center gap-2.5 bg-gradient-to-t from-black/85 via-black/45 to-transparent">
+
+      <!-- Dynamic Mode Sub-Bar (Portrait Lighting / Cinematic Info / Night Pro) -->
+      <div id="modeSubBar" class="hidden w-full max-w-[380px] liquid-pill rounded-2xl px-3 py-1.5 flex items-center justify-between gap-2 text-[11px]">
+        <!-- Filled dynamically based on active mode -->
+      </div>
+
+      <!-- Smooth Zoom Slider (Revealed when dragging/holding zoom) -->
+      <div id="zoomSliderContainer" class="hidden w-full max-w-[330px] liquid-glass rounded-full px-4 py-2 flex items-center gap-3">
+        <span class="text-[11px] font-bold text-white/75">0.5x</span>
+        <input id="smoothZoomSlider" type="range" min="0.5" max="25" step="0.1" value="1" class="w-full glass-slider" oninput="setTargetZoom(parseFloat(this.value))">
+        <span id="zoomSliderReadout" class="text-[11px] font-bold text-yellow-400 w-10 text-right tabular-nums">1.0x</span>
+      </div>
+
+      <!-- Optical Lens Switcher Pill (0.5x UW, 1x, 2x, 5x Telephoto) -->
+      <div class="liquid-pill rounded-full p-1 flex items-center gap-1">
+        <button onclick="selectLens(0.5)" data-lens="0.5" class="lens-btn liquid-btn w-9 h-9 rounded-full text-[11px] font-bold flex items-center justify-center text-white/85 transition">
+          0.5
+        </button>
+        <button onclick="selectLens(1)" data-lens="1" class="lens-btn liquid-btn w-10 h-10 rounded-full 
